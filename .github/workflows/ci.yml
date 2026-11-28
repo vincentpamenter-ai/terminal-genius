@@ -4,7 +4,9 @@ permissions:
   contents: read
 jobs:
   tests:
+    timeout-minutes: 10
     strategy:
+      fail-fast: false
       matrix:
         os: [ubuntu-latest, macos-latest, windows-latest]
         python: ['3.11', '3.13']
@@ -14,4 +16,13 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python }}
-      - run: python -m unittest discover -s tests -v
+      - name: Python and CLI version
+        run: |
+          python --version
+          python terminal_genius.py --version
+      - name: Test approval and MCP protocol
+        run: python -m unittest discover -s tests -v
+      - name: Install local Python package
+        run: python -m pip install .
+      - name: Installed CLI smoke test
+        run: terminal-genius --version

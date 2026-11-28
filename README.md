@@ -2,19 +2,53 @@
 
 **Give your AI a terminal. Keep the keys yourself.**
 
+[![MIT License](https://img.shields.io/badge/license-MIT-blue)](LICENSE) [![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue)](pyproject.toml) [![Tests](https://github.com/vincentpamenter-ai/terminal-genius/actions/workflows/ci.yml/badge.svg)](https://github.com/vincentpamenter-ai/terminal-genius/actions) [![Version](https://img.shields.io/badge/version-0.1.1-informational)](CHANGELOG.md)
+
+An approval-first, local **Model Context Protocol (MCP) terminal server** for AI agents, coding assistants and developer tools. Designed for explicit human-in-the-loop command execution, with zero runtime dependencies.
+
+[Quick start](#quick-start) · [Connect an AI client](#connect-a-local-ai-client) · [Security model](#security-and-privacy) · [Contribute](CONTRIBUTING.md)
+
 Terminal Genius is an experimental, free, open-source local terminal bridge for AI clients that support MCP over stdio. An agent proposes an exact command; a separate browser tab asks you to approve or deny it; the agent can then retrieve the result. No copying commands back and forth. No account, API key, paid service, public listener or Python package dependencies required by Terminal Genius itself.
 
-> Early prototype (v0.1.0). Intended for your own machine and trusted MCP clients. It is not a sandbox or a security boundary against an agent that already has arbitrary local code execution. Do not expose it to the internet.
+> Early prototype (v0.1.1). Intended for your own machine and trusted MCP clients. It is not a sandbox or a security boundary against an agent that already has arbitrary local code execution. Do not expose it to the internet.
+
+## Why Terminal Genius?
+
+If you already use a coding agent with a built-in terminal and approval controls, you may not need another bridge. Terminal Genius is intended for local MCP clients that need an explicit, separate browser approval flow, not for replacing a fully featured coding agent or sandbox.
+
+```mermaid
+flowchart LR
+    AI[Local AI / MCP client] -->|Command request| TG[Terminal Genius]
+    TG -->|Local approval page| U{Human reviews}
+    U -->|Approve once| OS[Local process]
+    U -->|Deny| D[Nothing runs]
+    OS -->|Bounded result| TG
+    TG -->|Status and output| AI
+```
 
 ## Quick start
 
-Requires Python 3.11 or later. Download or clone this repository, then open a terminal in the repository directory. Choose an existing project directory as the workspace, not your entire home folder.
+Requires Python 3.11 or later. [Download the source ZIP](https://github.com/vincentpamenter-ai/terminal-genius/archive/refs/heads/main.zip) or clone this repository, then open a terminal in the repository directory. Choose an existing project directory as the workspace, not your entire home folder.
 
 ```sh
 python3 terminal_genius.py --workspace /absolute/path/to/project --demo
 ```
 
 On Windows use `py -3 terminal_genius.py --workspace "C:\path\to\project" --demo`. A local approval tab should appear. Click **Approve once**. The demo prints `Terminal Genius is connected!`. This is the only command executed by the demo.
+
+### Optional CLI installation
+
+From a cloned or downloaded source directory, install in a virtual environment:
+
+```sh
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install .
+terminal-genius --version
+terminal-genius --workspace /absolute/path/to/project --demo
+```
+
+On Windows, use the virtual environment's `Scripts\python.exe` to install, then `Scripts\terminal-genius.exe` to run. The Python package can be built from source; it has not been published to PyPI. The standalone script remains available without installing anything.
 
 ## Connect a local AI client
 
@@ -75,7 +109,7 @@ This is a local stdio transport, not a remote HTTP MCP endpoint. The approval pa
 python3 -m unittest discover -s tests -v
 ```
 
-No external Python dependencies. The implementation supports a small MCP stdio subset: initialization, ping, tool discovery and tool calls. Automated tests exercise the approval HTTP flow and MCP handshake. GitHub Actions is configured to test macOS, Windows and Linux; the first hosted runs are pending publication. Real desktop client pairing needs manual verification.
+No external Python dependencies. The implementation supports a small MCP stdio subset: initialization, ping, tool discovery and tool calls. Automated tests exercise the approval HTTP flow and MCP handshake. Version 0.1.1 passed 14 automated tests locally on Linux; the wheel was built and installed in a clean virtual environment. GitHub Actions is configured to test macOS, Windows and Linux. The original hosted run failed before any recorded steps were available; see the [live workflow results](https://github.com/vincentpamenter-ai/terminal-genius/actions). Real desktop client pairing still needs manual verification.
 
 ## Roadmap
 
@@ -85,4 +119,4 @@ No external Python dependencies. The implementation supports a small MCP stdio s
 - A separately threat-modelled, authenticated remote pairing mechanism, never a public unauthenticated shell endpoint.
 - Optional multi-machine dashboard and opt-in, redacted audit history.
 
-Contributions, issues and forks are welcome. See [SECURITY.md](SECURITY.md) before reporting vulnerabilities. Licensed under the [MIT License](LICENSE).
+Contributions, issues and forks are welcome. Try the demo, tell us which operating system and MCP client you tested, and report reproducible issues using the [issue tracker](https://github.com/vincentpamenter-ai/terminal-genius/issues). See [CONTRIBUTING.md](CONTRIBUTING.md) for first contributions and [CHANGELOG.md](CHANGELOG.md) for changes. See [SECURITY.md](SECURITY.md) before reporting vulnerabilities. Licensed under the [MIT License](LICENSE).

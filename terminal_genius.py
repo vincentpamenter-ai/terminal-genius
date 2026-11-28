@@ -20,7 +20,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import parse_qs, urlsplit
 import webbrowser
 
-VERSION = "0.1.0"
+VERSION = "0.1.1"
 MAX_OUTPUT = 32_768  # bytes per stream
 MAX_TIMEOUT = 120
 APPROVAL_TTL = 120
@@ -390,6 +390,7 @@ def rpc(bridge, message):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--version", action="version", version=f"Terminal Genius {VERSION}")
     parser.add_argument("--workspace", required=True, help="Existing directory for command working directories (not a sandbox)")
     parser.add_argument("--demo", action="store_true", help="Open an approval page for a harmless test command instead of MCP")
     args = parser.parse_args()

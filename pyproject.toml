@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "terminal-genius"
+version = "0.1.1"
+description = "Approval-first local terminal bridge for AI agents and MCP clients"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
+keywords = ["mcp", "model-context-protocol", "ai-agents", "terminal", "cli", "human-in-the-loop", "developer-tools"]
+dependencies = []
+
+[project.urls]
+Homepage = "https://github.com/vincentpamenter-ai/terminal-genius"
+Issues = "https://github.com/vincentpamenter-ai/terminal-genius/issues"
+
+[project.scripts]
+terminal-genius = "terminal_genius:main"
+
+[tool.setuptools]
+py-modules = ["terminal_genius"]

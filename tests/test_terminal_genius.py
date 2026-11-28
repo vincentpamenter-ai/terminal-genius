@@ -152,6 +152,12 @@ class BridgeTests(unittest.TestCase):
 
 
 class ProtocolTests(unittest.TestCase):
+    def test_cli_version(self):
+        script = Path(__file__).resolve().parents[1] / "terminal_genius.py"
+        result = subprocess.run([sys.executable, str(script), "--version"],
+                                capture_output=True, text=True, timeout=10, check=True)
+        self.assertEqual(result.stdout.strip(), "Terminal Genius 0.1.1")
+
     def test_stdio_handshake_and_tools(self):
         script = Path(__file__).resolve().parents[1] / 'terminal_genius.py'
         with tempfile.TemporaryDirectory() as root:
